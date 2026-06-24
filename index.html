@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impacto de las Redes Sociales en Adolescentes</title>
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --primary-light: rgba(2, 132, 199, 0.08);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-green: #0d9488;
+            --text-purple: #7c3aed;
+            --border-color: #e2e8f0;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 80px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-container {
+            max-width: 760px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-smooth);
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .content-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 10px 15px -3px rgba(0, 0, 0, 0.03), 0 20px 25px -5px rgba(0, 0, 0, 0.02);
+            transition: var(--transition-smooth);
+        }
+
+        .content-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 30px 40px -5px rgba(0, 0, 0, 0.03);
+            border-color: rgba(2, 132, 199, 0.15);
+        }
+
+        .main-title {
+            color: var(--text-green);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: var(--text-muted);
+            margin: 0 0 20px 0;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0 0 25px 0;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .impact-box {
+            padding: 25px;
+            border-radius: var(--radius-md);
+            background: #fafafa;
+            border: 1px solid #f1f5f9;
+            transition: var(--transition-smooth);
+        }
+
+        .impact-box:hover {
+            transform: translateY(-4px);
+            background: #ffffff;
+        }
+
+        .impact-box h4 {
+            margin: 0 0 15px 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .impact-box ul, .impact-box ol {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .impact-box li { margin-bottom: 8px; }
+
+        .media-container {
+            width: 100%;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin: 25px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .media-container:hover {
+            transform: scale(1.015);
+        }
+
+        .media-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .table-container {
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--text-main);
+            font-weight: 600;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 16px 20px;
+            color: var(--text-muted);
+            border-bottom: 1px solid #f1f5f9;
+            background-color: #ffffff;
+            transition: background-color 0.2s ease;
+        }
+
+        tr:hover td {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 18px 16px 10px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            color: var(--text-main);
+            background-color: #f8fafc;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 16px;
+            top: 15px;
+            color: #94a3b8;
+            font-size: 1rem;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        .input-group input:focus,
+        .input-group input:not(:placeholder-shown) {
+            background-color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .input-group input:focus ~ label,
+        .input-group input:not(:placeholder-shown) ~ label {
+            top: 6px;
+            left: 16px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background-color: var(--text-main);
+            color: #ffffff;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(2, 132, 199, 0.3);
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link a:hover { color: var(--primary-hover); text-decoration: underline; }
+
+        .admin-link {
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            background-color: #f1f5f9;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 10px auto 0 auto;
+            color: #64748b !important;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .admin-link:hover {
+            background-color: #e2e8f0;
+            color: var(--text-main) !important;
+            text-decoration: none !important;
+        }
+
+        @media (max-width: 640px) {
+            .impact-grid { grid-template-columns: 1fr; }
+            body { padding: 40px 16px; }
+            .content-card { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="app-container">
+   
+        <div class="content-card scroll-reveal">
+            <h1 class="main-title">Impacto de las Redes Sociales en Adolescentes</h1>
+            
+            <p>Las redes sociales han cambiado por completo la forma en que los adolescentes se comunican, aprenden y se divierten. Para las nuevas generaciones, estas plataformas no son solo una herramienta, sino un espacio de convivencia casi tan real como el salón de clases o el parque.</p>
+
+            <p>Sin embargo, este mundo digital es un arma de doble filo. Por un lado, ofrece una ventana infinita al conocimiento y la creatividad, permitiendo que cualquiera comparta sus proyectos o intereses con el mundo. Por otro lado, introduce desafíos nuevos que antes no existían, como la presión por los "likes", la comparación constante con los demás y la sobreexposición de la vida privada.</p>
+            
+            <p>En resumen, el impacto de las redes sociales no es "bueno" ni "malo" por definición; depende totalmente de cómo se usen, de las herramientas que tengamos para protegernos y de qué tanto dejemos que lo que pasa en la pantalla afecte nuestra vida fuera de ella.</p>
+            
+            <div class="media-container">
+                <img src="cyberbullying.webp" alt="Visualización de Cyberbullying e Interacciones Digitales">
+            </div>
+        </div>
+
+        <div class="content-card scroll-reveal">
+            <h2 class="section-title" style="color: var(--text-main);">Perspectiva de Balance Emocional</h2>
+            
+            <div class="impact-grid">
+                <div class="impact-box" style="border-left: 4px solid #ef4444;">
+                    <h4 style="color: #ef4444;">Impactos Negativos</h4>
+                    <ul>
+                        <li><strong>Salud Mental:</strong> Ansiedad y baja autoestima derivada de comparaciones constantes.</li>
+                        <li><strong>Alteración del Sueño:</strong> Reducción de melatonina por sobreexposición lumínica nocturna.</li>
+                        <li><strong>Filtros de Realidad:</strong> Distorsión severa de expectativas estéticas corporales.</li>
+                    </ul>
+                </div>
+                
+                <div class="impact-box" style="border-left: 4px solid var(--text-green);">
+                    <h4 style="color: var(--text-green);">Impactos Positivos</h4>
+                    <ol>
+                        <li>Construcción de redes de apoyo y empatía generacional.</li>
+                        <li>Desarrollo nativo de competencias tecnológicas complejas.</li>
+                        <li>Canalización interactiva de hobbies y pasiones.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card scroll-reveal">
+            <h2 class="section-title" style="color: var(--text-purple);">Métricas de Riesgo vs Uso</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspecto Evaluado</th>
+                            <th>Hábito Saludable</th>
+                            <th>Escenario de Riesgo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Gestión del Tiempo</strong></td>
+                            <td>Bloques definidos con descansos activos</td>
+                            <td>Consumo infinito sacrificando descanso regular</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Curación de Contenido</strong></td>
+                            <td>Formatos didácticos, lúdicos o creativos</td>
+                            <td>Algoritmos repetitivos que inducen ansiedad</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="content-card scroll-reveal">
+            <h3 class="section-title" style="margin-bottom: 30px;">Únete a la muestra estadística</h3>
+            
+            <form id="encuestaForm">
+                <div class="input-group">
+                    <input type="text" id="nombre" required placeholder=" ">
+                    <label for="nombre">Tu nombre completo</label>
+                </div>
+            
+                <div class="input-group">
+                    <input type="text" id="redSocial" required placeholder=" ">
+                    <label for="redSocial">¿Cuál es tu plataforma principal?</label>
+                </div>
+                
+                <button type="submit" id="btnEnviar">
+                    <span>Enviar datos del estudio</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3.33334 8H12.6667" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 3.33334L12.6667 8L8 12.6667" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="media-container" style="margin-top: 35px;">
+                <img src="cb x.webp" alt="Estudio y métricas de entornos digitales">
+            </div>
+
+            <div class="footer-link">
+                <a href="https://www.mayoclinic.org/es/healthy-lifestyle/tween-and-teen-health/in-depth/teens-and-social-media-use/art-20474437" target="_blank" rel="noopener">
+                    Consultar el informe clínico completo en Mayo Clinic →
+                </a>
+                
+                <a class="admin-link" href="https://console.firebase.google.com/u/2/project/base-de-datos--cyberbullying/firestore/databases/-default-/data/~2Fencuestas~2FBZOgRgQ6RTP7hBF5lHqZ?hl=es-419" target="_blank" rel="noopener">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v12"/><path d="M6 12h12"/></svg>
+                    Acceder a la Base de Datos (Firebase Console)
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDNPlhDWuY5hZUrk1Hh8bXwMxaPX9maAOE",
+            authDomain: "base-de-datos--cyberbullying.firebaseapp.com",
+            projectId: "base-de-datos--cyberbullying",
+            storageBucket: "base-de-datos--cyberbullying.firebasestorage.app",
+            messagingSenderId: "375249397288",
+            appId: "1:375249397288:web:ebb5a81500cd3ccb8b371d",
+            measurementId: "G-CT9WKZKQLJ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const analytics = getAnalytics(app);
+
+        document.getElementById('encuestaForm').addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+            
+            const btn = document.getElementById('btnEnviar');
+            const nombre = document.getElementById('nombre').value;
+            const redSocial = document.getElementById('redSocial').value;
+
+            btn.style.opacity = '0.7';
+            btn.querySelector('span').innerText = 'Procesando datos...';
+
+            try {
+                await addDoc(collection(db, "encuestas"), {
+                    nombre: nombre,
+                    redSocial: redSocial,
+                    fecha: new Date() 
+                });
+                
+                alert("✓ Registro indexado correctamente en Firestore.");
+                document.getElementById('encuestaForm').reset(); 
+            } catch (error) {
+                console.error("Firebase Error: ", error);
+                alert("Error de enlace con la base de datos. Verifica tus reglas de Firestore.");
+            } finally {
+                btn.style.opacity = '1';
+                btn.querySelector('span').innerText = 'Enviar datos del estudio';
+            }
+        });
+    </script>
+</body>
+</html>
